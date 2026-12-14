@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>RUBIROSA XIT | BILLONE SKY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:28px 15px;border-bottom:1px solid #a77c22}
+.logo{margin:auto;width:75px;height:75px;border:2px solid #e3b33f;border-radius:50%;display:grid;place-items:center;color:#e3b33f;font-size:25px;font-weight:bold}
+h1{color:#e3b33f;font-size:25px;margin:12px 0 5px}
+.sub{color:#aaa;font-size:12px;letter-spacing:2px}
+nav{display:flex;padding:12px;gap:7px}
+nav button{flex:1;padding:13px 3px;background:#191919;color:#aaa;border:1px solid #554019;border-radius:9px;font-weight:bold;font-size:11px}
+nav button.active{background:#d9aa35;color:#090909}
+main{padding:12px}
+.panel{background:#151515;border:1px solid #554019;border-radius:13px;padding:17px;margin-bottom:14px}
+h2{font-size:16px;color:#e3b33f;margin:0 0 18px}
+.item{margin:20px 0}
+.item label{display:flex;justify-content:space-between;font-size:14px}
+output{color:#e3b33f}
+input[type=range]{width:100%;accent-color:#e3b33f;margin-top:12px}
+select{width:100%;padding:13px;background:#222;color:white;border:1px solid #806020;border-radius:8px;margin-top:10px}
+.btn{width:100%;padding:15px;background:#d9aa35;color:#080808;border:0;border-radius:9px;font-weight:bold;margin-top:10px}
+.secondary{background:#242424;color:#e3b33f;border:1px solid #806020}
+.note{font-size:12px;line-height:1.6;color:#aaa}
+.status{color:#e3b33f;font-size:13px}
+.hidden{display:none}
+footer{text-align:center;color:#777;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BS</div>
+<h1>RUBIROSA XIT</h1>
+<div class="sub">BILLONE SKY • PRECISION PANEL</div>
+</header>
+
+<nav>
+<button class="active" onclick="tab('aim',this)">PRECISIÓN</button>
+<button onclick="tab('device',this)">IPHONE</button>
+<button onclick="tab('account',this)">CUENTA</button>
+</nav>
+
+<main>
+<section id="aim">
+<div class="panel">
+<h2>CONFIGURACIÓN DE SENSIBILIDAD</h2>
+
+<div class="item">
+<label>Sensibilidad general <output id="o1">90</output></label>
+<input id="r1" type="range" min="0" max="200" value="90" oninput="change(1)">
+</div>
+
+<div class="item">
+<label>Punto rojo <output id="o2">85</output></label>
+<input id="r2" type="range" min="0" max="200" value="85" oninput="change(2)">
+</div>
+
+<div class="item">
+<label>Mira 2X <output id="o3">80</output></label>
+<input id="r3" type="range" min="0" max="200" value="80" oninput="change(3)">
+</div>
+
+<div class="item">
+<label>Mira 4X <output id="o4">75</output></label>
+<input id="r4" type="range" min="0" max="200" value="75" oninput="change(4)">
+</div>
+
+<div class="item">
+<label>Mira francotirador <output id="o5">50</output></label>
+<input id="r5" type="range" min="0" max="200" value="50" oninput="change(5)">
+</div>
+
+<button class="btn" onclick="save()">GUARDAR AJUSTES</button>
+<button class="btn secondary" onclick="resetAll()">RESTABLECER</button>
+<p class="status" id="status"></p>
+</div>
+
+<div class="panel">
+<h2>CONSEJO DE PRECISIÓN</h2>
+<p class="note">Prueba los ajustes en el campo de entrenamiento de Free Fire. Cambia un valor cada vez y conserva el que te permita controlar mejor la mira.</p>
+</div>
+</section>
+
+<section id="device" class="hidden">
+<div class="panel">
+<h2>PERFIL DE DISPOSITIVO</h2>
+<p class="note">Selecciona tu modelo para guardar tu perfil de configuración.</p>
+<select id="phone">
+<option>iPhone XR</option>
+<option>iPhone 11</option>
+<option>iPhone 12</option>
+<option>iPhone 13</option>
+<option>iPhone 14</option>
+<option>iPhone 15</option>
+<option>iPhone 16</option>
+</select>
+<button class="btn" onclick="savePhone()">GUARDAR IPHONE</button>
+<p class="status" id="phoneStatus"></p>
+</div>
+<div class="panel">
+<h2>OPTIMIZACIÓN</h2>
+<p class="note">• Cierra aplicaciones que no uses.</p>
+<p class="note">• Evita jugar con el dispositivo demasiado caliente.</p>
+<p class="note">• Comprueba que el modo de bajo consumo no esté limitando el rendimiento.</p>
+<p class="note">• Ajusta el HUD desde las opciones oficiales del juego.</p>
+</div>
+</section>
+
+<section id="account" class="hidden">
+<div class="panel">
+<h2>BILLONE SKY</h2>
+<p class="note">Producto: RUBIROSA XIT</p>
+<p class="note">Versión: 1.0</p>
+<p class="note">Los ajustes se guardan en el navegador de este dispositivo.</p>
+<button class="btn secondary" onclick="document.getElementById('accountStatus').textContent='Panel funcionando en este navegador.'">COMPROBAR PANEL</button>
+<p class="status" id="accountStatus"></p>
+</div>
+</section>
+</main>
+
+<footer>© 2026 BILLONE SKY • RUBIROSA XIT</footer>
+
+<script>
+function tab(id,btn){
+['aim','device','account'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+}
+function change(n){
+document.getElementById('o'+n).textContent=document.getElementById('r'+n).value;
+}
+function save(){
+let data={};
+for(let n=1;n<=5;n++)data['r'+n]=document.getElementById('r'+n).value;
+localStorage.setItem('rubirosaSettings',JSON.stringify(data));
+document.getElementById('status').textContent='✓ Ajustes guardados correctamente.';
+}
+function resetAll(){
+localStorage.removeItem('rubirosaSettings');
+[90,85,80,75,50].forEach((v,i)=>{
+document.getElementById('r'+(i+1)).value=v;
+change(i+1);
+});
+document.getElementById('status').textContent='Ajustes restablecidos.';
+}
+function savePhone(){
+let p=document.getElementById('phone').value;
+localStorage.setItem('rubirosaPhone',p);
+document.getElementById('phoneStatus').textContent='✓ Perfil guardado: '+p;
+}
+function load(){
+try{
+let d=JSON.parse(localStorage.getItem('rubirosaSettings')||'{}');
+for(let n=1;n<=5;n++){
+if(d['r'+n])document.getElementById('r'+n).value=d['r'+n];
+change(n);
+}
+let p=localStorage.getItem('rubirosaPhone');
+if(p)document.getElementById('phone').value=p;
+}catch(e){}
+}
+load();
+</script>
+</body>
+</html>
